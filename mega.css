@@ -64,3 +64,16 @@
 .particle-modes button.active{background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff}
 @media(max-width:640px){.carousel3d{width:240px;height:170px}.badges-row img{width:112px;height:112px}#chatBtn{bottom:150px}#chatBox{bottom:220px}}
 @media(prefers-reduced-motion:reduce){.mega-banner,.offer-bar,.badges-row img,#chatBtn{animation:none}}
+
+/* v7 fixes */
+.flip{overflow:visible}
+.flip-inner{will-change:transform}
+.flip-face{-webkit-backface-visibility:hidden;backface-visibility:hidden;transform:translateZ(0)}
+.flip-back{position:absolute;inset:0;overflow:hidden;transform:rotateY(180deg) translateZ(0)}
+.flip-back h3,.flip-back p{overflow-wrap:break-word}
+#chatBtn{bottom:160px;right:16px;z-index:96}
+#chatBox{bottom:232px;right:16px;z-index:97;max-height:calc(100dvh - 260px);display:flex;flex-direction:column}
+#chatMsgs{flex:1;min-height:120px}
+@media(min-width:921px){#chatBtn{bottom:96px}#chatBox{bottom:168px}}
+@media(max-width:640px){#chatBtn{bottom:160px}#chatBox{bottom:232px;width:calc(100vw - 32px)}}
+.video-card video,.dash-mega video,.mega-banner video{background:#17122b}

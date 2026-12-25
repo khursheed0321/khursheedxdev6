@@ -1,3 +1,5 @@
+V7 FIXED VERSION: mobile dock, heading, email placeholder, flip cards, floating buttons, real WhatsApp QR, hero card, counters, videos sab fix hain. GitHub par saari files (folder nahi) repo root par upload karo, purani files replace kar do.
+
 KHURSHEED PORTFOLIO - GITHUB SE VERCEL HOST KARNA (SAHI TAREEQA)
 
 SAB SE ZAROORI BAAT:

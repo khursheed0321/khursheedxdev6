@@ -56,13 +56,13 @@
     <div class="trust-chips"><span>⚡ Fast Start</span><span>🛡️ Safe Methods</span><span>💎 Premium Quality</span><span>🤝 24/7 Support</span></div>
     <div class="hero-contact">
       <button class="copy-chip" id="copyPhone">📞 <span id="phoneText">0309 6755353</span> ⧉</button>
-      <button class="copy-chip" id="copyEmail">✉️ <span id="emailText">your@email.com</span> ⧉</button>
+      <button class="copy-chip" id="copyEmail" style="display:none">✉️ <span id="emailText"></span> ⧉</button>
     </div>
   </div>
   <div class="hero-right reveal">
     <div class="portrait-wrap" id="tiltCard">
       <div class="ring r1"></div><div class="ring r2"></div>
-      <video id="profileVideo" autoplay muted loop playsinline poster="asset-profile.jpg"><source src="asset-profile-live.mp4" type="video/mp4"></video>
+      <video id="profileVideo" preload="auto" autoplay muted loop playsinline poster="asset-profile.jpg"><source src="asset-profile-live.mp4" type="video/mp4"></video>
       <img id="profileImg" src="asset-profile.jpg" alt="Khursheed profile photo" class="hidden-photo">
       <div class="shine"></div>
       <span class="spark sp1">✨</span><span class="spark sp2">⭐</span><span class="spark sp3">💎</span><span class="spark sp4">🕷️</span>
@@ -108,7 +108,7 @@
 </section>
 
 <section id="calculator" class="section">
-  <span class="eyebrow center">✦ ORDER CALCULATOR</span>
+  <span class="eyebrow center">✦ BASIC CALCULATOR</span>
   <h2 class="sec-title reveal" data-en='Price <span class="grad">calculator 🧮</span>' data-ur='Rate <span class="grad">calculator 🧮</span>'>Price <span class="grad">calculator 🧮</span></h2>
   <div class="calc glass reveal">
     <label>Service choose karo<select id="calcService">
@@ -127,7 +127,7 @@
 
 <section id="skills" class="section">
   <span class="eyebrow center">✦ SKILLS</span>
-  <h2 class="sec-title reveal">What I'm <span class="grad">best at</span></h2>
+  <h2 class="sec-title reveal">What I&#39;m <span class="grad">best at</span></h2>
   <div class="skills-wrap glass reveal"><div class="tags" id="skillTags"></div><div id="skillBars"></div></div>
 </section>
 
@@ -214,13 +214,13 @@
 
 <section id="contact" class="section">
   <span class="eyebrow center">✦ CONTACT</span>
-  <h2 class="sec-title reveal" data-en='Let's <span class="grad">talk today</span>' data-ur='Aaj hi <span class="grad">baat karo</span>'>Let's <span class="grad">talk today</span></h2>
+  <h2 class="sec-title reveal" data-en="Let&#39;s <span class=&quot;grad&quot;>talk today</span>" data-ur='Aaj hi <span class="grad">baat karo</span>'>Let's <span class="grad">talk today</span></h2>
   <div class="contact-grid">
     <div class="contact-methods">
       <a class="method glass tilt" id="mWhats" href="#" target="_blank" rel="noopener"><span>💬</span><div><b>WhatsApp</b><small id="mPhone">0309 6755353</small></div></a>
-      <button class="method glass tilt" id="mEmailBtn"><span>✉️</span><div><b>Email (tap to copy)</b><small id="mEmail">your@email.com</small></div></button>
+      <button class="method glass tilt" id="mEmailBtn" style="display:none"><span>✉️</span><div><b>Email (tap to copy)</b><small id="mEmail"></small></div></button>
       <a class="method glass tilt" id="mSite" href="https://khursheedsmm.free.je" target="_blank" rel="noopener"><span>🌐</span><div><b>SMM Panel</b><small id="mSiteText">khursheedsmm.free.je</small></div></a>
-      <a class="method glass tilt qr-card" id="qrWhats" href="#" target="_blank" rel="noopener"><span class="qr">▦</span><div><b>Scan / Tap — WhatsApp</b><small>Seedha chat khulegi 💬</small></div></a><div class="method glass tilt"><span>🕐</span><div><b>Availability</b><small>Rozana • <span id="clock2"></span> PKT</small></div></div>
+      <a class="method glass tilt qr-card" id="qrWhats" href="#" target="_blank" rel="noopener"><img class="qr-img" src="asset-qr-whatsapp.png" alt="WhatsApp QR code" width="84" height="84"><div><b>Scan / Tap — WhatsApp</b><small>Seedha chat khulegi 💬</small></div></a><div class="method glass tilt"><span>🕐</span><div><b>Availability</b><small>Rozana • <span id="clock2"></span> PKT</small></div></div>
     </div>
     <form class="contact-form glass" id="contactForm">
       <h3>Send a message</h3>
@@ -255,7 +255,7 @@
 <h2 class="sec-title reveal">Log kya <span class="grad">kehte hain</span></h2>
 <div class="slider glass reveal"><div id="slideBox"></div><div class="slider-dots" id="slideDots"></div></div></section>
 <!-- v6 MEGA -->
-<div class="mega-banner reveal-zoom"><video autoplay muted loop playsinline poster="asset-banner-vip.jpg" style="width:100%;display:block"><source src="asset-intro-vip.mp4" type="video/mp4"></video></div>
+<div class="mega-banner reveal-zoom"><video preload="metadata" autoplay muted loop playsinline poster="asset-banner-vip.jpg" style="width:100%;display:block"><source src="asset-intro-vip.mp4" type="video/mp4"></video></div>
 <div class="offer-bar reveal"><div><b>🔥 Aaj ki Special Offer</b><br><span>Reseller rates par extra faida — offer khatam honay mein:</span></div>
 <div class="countdown"><div><b id="cdH">00</b><small>Hours</small></div><div><b id="cdM">00</b><small>Minutes</small></div><div><b id="cdS">00</b><small>Seconds</small></div></div>
 <a class="btn white big" href="https://wa.me/923096755353?text=Assalamualaikum!%20Special%20offer%20ki%20detail%20chahiye" target="_blank" rel="noopener">Offer Lo 💬</a></div>
@@ -279,15 +279,15 @@
 <section class="section"><span class="eyebrow center">✦ FLIP CARDS</span>
 <h2 class="sec-title reveal">Card par hover / tap karo — <span class="grad">flip hoga</span></h2>
 <div class="flip-grid">
-<div class="flip reveal-left"><div class="flip-inner"><div class="flip-face"><img src="asset-gallery-instagram.jpg" alt="Instagram"></div><div class="flip-back"><h3>📸 Instagram Growth</h3><p>Followers, likes, views aur reels — refill options ke saath.</p><a href="https://khursheedsmm.free.je" target="_blank" rel="noopener">Panel par order karo ↗</a></div></div></div>
-<div class="flip reveal-zoom"><div class="flip-inner"><div class="flip-face"><img src="asset-gallery-tiktok.jpg" alt="TikTok"></div><div class="flip-back"><h3>🎵 TikTok Growth</h3><p>Followers, views, likes aur live viewers — fast start.</p><a href="https://khursheedsmm.free.je" target="_blank" rel="noopener">Panel par order karo ↗</a></div></div></div>
-<div class="flip reveal-right"><div class="flip-inner"><div class="flip-face"><img src="asset-gallery-youtube.jpg" alt="YouTube"></div><div class="flip-back"><h3>▶️ YouTube Growth</h3><p>Subscribers, views aur watch time services.</p><a href="https://khursheedsmm.free.je" target="_blank" rel="noopener">Panel par order karo ↗</a></div></div></div>
-<div class="flip reveal-left"><div class="flip-inner"><div class="flip-face"><img src="asset-covers-tool-api.jpg" alt="Reseller API"></div><div class="flip-back"><h3>🔌 Reseller API</h3><p>Apna panel connect karo, sab se sasti rates par.</p><a href="https://wa.me/923096755353?text=Reseller%20API%20ki%20detail%20chahiye" target="_blank" rel="noopener">WhatsApp par poocho 💬</a></div></div></div>
+<div class="flip reveal-left"><div class="flip-inner"><div class="flip-face"><img src="asset-gallery-instagram.jpg" alt="Instagram"></div><div class="flip-face flip-back"><h3>📸 Instagram Growth</h3><p>Followers, likes, views aur reels — refill options ke saath.</p><a href="https://khursheedsmm.free.je" target="_blank" rel="noopener">Panel par order karo ↗</a></div></div></div>
+<div class="flip reveal-zoom"><div class="flip-inner"><div class="flip-face"><img src="asset-gallery-tiktok.jpg" alt="TikTok"></div><div class="flip-face flip-back"><h3>🎵 TikTok Growth</h3><p>Followers, views, likes aur live viewers — fast start.</p><a href="https://khursheedsmm.free.je" target="_blank" rel="noopener">Panel par order karo ↗</a></div></div></div>
+<div class="flip reveal-right"><div class="flip-inner"><div class="flip-face"><img src="asset-gallery-youtube.jpg" alt="YouTube"></div><div class="flip-face flip-back"><h3>▶️ YouTube Growth</h3><p>Subscribers, views aur watch time services.</p><a href="https://khursheedsmm.free.je" target="_blank" rel="noopener">Panel par order karo ↗</a></div></div></div>
+<div class="flip reveal-left"><div class="flip-inner"><div class="flip-face"><img src="asset-covers-tool-api.jpg" alt="Reseller API"></div><div class="flip-face flip-back"><h3>🔌 Reseller API</h3><p>Apna panel connect karo, sab se sasti rates par.</p><a href="https://wa.me/923096755353?text=Reseller%20API%20ki%20detail%20chahiye" target="_blank" rel="noopener">WhatsApp par poocho 💬</a></div></div></div>
 </div></section>
 
 <section class="section" id="livedash"><span class="eyebrow center">✦ LIVE DASHBOARD</span>
 <h2 class="sec-title reveal">Panel ka <span class="grad">live dashboard</span></h2>
-<div class="dash-mega reveal-zoom"><video autoplay muted loop playsinline poster="asset-gallery-dashboard.jpg"><source src="asset-dashboard-live.mp4" type="video/mp4"></video>
+<div class="dash-mega reveal-zoom"><video preload="metadata" autoplay muted loop playsinline poster="asset-gallery-dashboard.jpg"><source src="asset-dashboard-live.mp4" type="video/mp4"></video>
 <div class="dash-overlay"><div><b data-count="804" data-suffix="+">0</b><span>Services</span></div><div><b data-count="15" data-suffix="+">0</b><span>Platforms</span></div><div><b data-count="24" data-suffix="/7">0</b><span>Support</span></div><div><b data-count="50" data-suffix=" Rs">0</b><span>Min Deposit</span></div></div></div>
 <canvas id="dashChart" aria-label="Growth chart"></canvas>
 </section>
@@ -299,7 +299,7 @@
 </div></section>
 
 <section class="section"><span class="eyebrow center">✦ ADVANCED CALCULATOR</span>
-<h2 class="sec-title reveal">Bulk discount ke saath <span class="grad">price calculator</span></h2>
+<h2 class="sec-title reveal">Bulk discount ke saath <span class="grad">advanced calculator</span></h2>
 <div class="adv-calc glass reveal">
 <label>Service<select id="advService"><option value="instagram">📸 Instagram</option><option value="tiktok">🎵 TikTok</option><option value="youtube">▶️ YouTube</option><option value="facebook">👍 Facebook</option><option value="telegram">✈️ Telegram</option><option value="whatsapp">💬 WhatsApp</option></select></label>
 <label>Quantity: <b id="advQtyLabel">1,000</b><input type="range" id="advQty" min="100" max="100000" step="100" value="1000"></label>
@@ -311,9 +311,9 @@
 <section class="section"><span class="eyebrow center">✦ VIDEO REVIEWS</span>
 <h2 class="sec-title reveal">Customers ki <span class="grad">video-style reviews</span></h2>
 <div class="video-cards">
-<figure class="video-card reveal-left"><video autoplay muted loop playsinline poster="asset-covers-review-ahmed.jpg"><source src="asset-bg-aurora.mp4" type="video/mp4"></video><figcaption><b>Ahmed R. ⭐⭐⭐⭐⭐</b><br>Order 10 minute mein start ho gaya, rates bhi sab se kam!</figcaption></figure>
-<figure class="video-card reveal-zoom"><video autoplay muted loop playsinline poster="asset-covers-review-fatima.jpg"><source src="asset-bg-waves.mp4" type="video/mp4"></video><figcaption><b>Fatima S. ⭐⭐⭐⭐⭐</b><br>Support bohot acha hai, WhatsApp par foran jawab milta hai.</figcaption></figure>
-<figure class="video-card reveal-right"><video autoplay muted loop playsinline poster="asset-covers-review-bilal.jpg"><source src="asset-dashboard-live.mp4" type="video/mp4"></video><figcaption><b>Bilal K. ⭐⭐⭐⭐⭐</b><br>Reseller rates par kaam kar raha hun, profit acha ban raha hai.</figcaption></figure>
+<figure class="video-card reveal-left"><video preload="metadata" autoplay muted loop playsinline poster="asset-covers-review-ahmed.jpg"><source src="asset-bg-aurora.mp4" type="video/mp4"></video><figcaption><b>Ahmed R. ⭐⭐⭐⭐⭐</b><br>Order 10 minute mein start ho gaya, rates bhi sab se kam!</figcaption></figure>
+<figure class="video-card reveal-zoom"><video preload="metadata" autoplay muted loop playsinline poster="asset-covers-review-fatima.jpg"><source src="asset-bg-waves.mp4" type="video/mp4"></video><figcaption><b>Fatima S. ⭐⭐⭐⭐⭐</b><br>Support bohot acha hai, WhatsApp par foran jawab milta hai.</figcaption></figure>
+<figure class="video-card reveal-right"><video preload="metadata" autoplay muted loop playsinline poster="asset-covers-review-bilal.jpg"><source src="asset-dashboard-live.mp4" type="video/mp4"></video><figcaption><b>Bilal K. ⭐⭐⭐⭐⭐</b><br>Reseller rates par kaam kar raha hun, profit acha ban raha hai.</figcaption></figure>
 </div></section>
 
 <section class="section"><span class="eyebrow center">✦ BLOG &amp; TIPS</span>

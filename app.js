@@ -1,7 +1,7 @@
 const ADMIN_PASSWORD = "1269";
 const DEFAULTS = {
   name:"Khursheed", role:"SMM Panel Owner", welcome:"Welcome to my premium portfolio ✨",
-  phone:"0309 6755353", email:"your@email.com", website:"khursheedsmm.free.je",
+  phone:"0309 6755353", email:"", website:"khursheedsmm.free.je",
   location:"Pakistan 🇵🇰", accent:"#7c3aed", photo:"",
   heroDesc:"Owner of Khursheed SMM Panel — fast, affordable and premium social media services with real support on WhatsApp. 804+ services for every platform, one panel, full control.",
   about:"Assalam-o-Alaikum! Main Khursheed hun, Khursheed SMM Panel ka owner. Mera kaam simple hai: creators, shops aur brands ko fast aur affordable social media growth dena — bina jhooti baaton ke. Order se pehle rate saaf, delivery ke baad support bhi saaf. Isi liye customers wapas aate hain.",
@@ -53,7 +53,9 @@ function render(){
   $("cardRole").textContent=S.role; $("aboutName").textContent=S.name; $("footName").textContent=S.name;
   $("heroDesc").textContent=S.heroDesc; $("aboutText").textContent=S.about;
   $("phoneText").textContent=S.phone; $("aboutPhone").textContent=S.phone; $("mPhone").textContent=S.phone;
-  $("emailText").textContent=S.email; $("mEmail").textContent=S.email;
+  const hasEmail=S.email&&S.email.includes("@")&&S.email!=="your@email.com";
+  $("emailText").textContent=hasEmail?S.email:""; $("mEmail").textContent=hasEmail?S.email:"";
+  $("copyEmail").style.display=hasEmail?"":"none"; $("mEmailBtn").style.display=hasEmail?"":"none";
   $("aboutSite").textContent=S.website; $("aboutLoc").textContent=S.location; $("mSiteText").textContent=S.website;
   const siteUrl = S.website.startsWith("http")?S.website:"https://"+S.website;
   $("cardSite").href=siteUrl; $("cardSite").textContent=S.website+" ↗";
@@ -118,12 +120,12 @@ function render(){
   const loader=$("loader");
   if(sessionStorage.getItem("khSeen")){ loader.classList.add("done"); return; }
   let p=0;
-  const iv=setInterval(()=>{ p=Math.min(100,p+Math.random()*16+7);
+  const iv=setInterval(()=>{ p=Math.min(100,p+Math.random()*26+16);
     $("loaderFill").style.width=p+"%"; $("loaderPct").textContent=Math.floor(p)+"%";
-    if(p>=100){ clearInterval(iv); setTimeout(finish,250); } },110);
+    if(p>=100){ clearInterval(iv); setTimeout(finish,120); } },70);
   function finish(){ loader.classList.add("done"); sessionStorage.setItem("khSeen","1"); }
   $("enterBtn").onclick=finish;
-  setTimeout(finish,2600);
+  setTimeout(finish,1400);
 })();
 
 /* Typing */
@@ -184,9 +186,11 @@ function observeReveals(){
 }
 function runCount(el){
   if(el.dataset.done) return; el.dataset.done="1";
-  const target=+el.dataset.count; let cur=0;
-  const step=Math.max(1,Math.ceil(target/46));
-  const iv=setInterval(()=>{ cur+=step; if(cur>=target){cur=target;clearInterval(iv);} el.textContent=cur; },28);
+  const target=+el.dataset.count, dur=1200, t0=performance.now();
+  (function step(now){ const p=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-p,3);
+    el.textContent=Math.round(target*e).toLocaleString("en-PK");
+    if(p<1) requestAnimationFrame(step); else el.textContent=target.toLocaleString("en-PK");
+  })(t0);
 }
 function animateBars(){
   document.querySelectorAll(".bar i").forEach(b=>{
@@ -378,4 +382,19 @@ render();
   function setLang(l){lang=l;localStorage.setItem("khLang",l);lb.textContent=l==="en"?"UR":"EN";
     document.querySelectorAll("[data-en][data-ur]").forEach(el=>el.innerHTML=l==="en"?el.dataset.en:el.dataset.ur);}
   if(lb){lb.onclick=()=>setLang(lang==="en"?"ur":"en");setLang(lang);}
+})();
+
+/* v7: ensure videos actually play (autoplay policies) */
+(function(){
+  const vids=[...document.querySelectorAll("video")];
+  vids.forEach(v=>{ v.muted=true; v.setAttribute("muted",""); v.playsInline=true;
+    const tryPlay=()=>{ const p=v.play(); if(p) p.catch(()=>{}); };
+    if(v.readyState>=2) tryPlay(); else v.addEventListener("canplay",tryPlay,{once:true});
+  });
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){ const p=e.target.play(); if(p)p.catch(()=>{}); }
+    else if(e.target.id!=="profileVideo") e.target.pause();
+  }),{threshold:.15});
+  vids.forEach(v=>io.observe(v));
+  addEventListener("pointerdown",()=>vids.forEach(v=>{const r=v.getBoundingClientRect(); if(r.bottom>0&&r.top<innerHeight){const p=v.play(); if(p)p.catch(()=>{});}}),{once:true});
 })();

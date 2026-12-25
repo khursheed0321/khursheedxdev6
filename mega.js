@@ -41,10 +41,6 @@ if(cv){
     ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.closePath();ctx.fillStyle="rgba(124,58,237,.14)";ctx.fill();
     t+=.035;requestAnimationFrame(draw);
   }draw();
-  document.querySelectorAll("[data-count]").forEach(el=>{
-    const target=+el.dataset.count;let cur=0;const step=Math.max(1,Math.ceil(target/70));
-    const iv=setInterval(()=>{cur+=step;if(cur>=target){cur=target;clearInterval(iv);}el.textContent=cur.toLocaleString()+(el.dataset.suffix||"");},28);
-  });
 }
 /* advanced calculator */
 const rates={instagram:130,tiktok:90,youtube:420,facebook:110,telegram:160,whatsapp:200};
@@ -93,7 +89,7 @@ function reply(q){
   const found=answers.find(([re])=>re.test(q));
   setTimeout(()=>addMsg(found?found[1]:"Is ka jawab WhatsApp par sab se sahi milega 💬 Neeche button se seedha Khursheed se baat karo.",false),450);
 }
-if($("chatBtn")){
+if($("chatBtn")){ $("chatBox").classList.remove("open");
   $("chatBtn").onclick=()=>{$("chatBox").classList.toggle("open");if(!$("chatMsgs").children.length)addMsg("Assalamualaikum! 👋 Main Khursheed ka assistant hun. Rate, order ya refill ke baray mein poocho.",false);};
   $("chatForm").addEventListener("submit",e=>{e.preventDefault();const v=$("chatInput").value.trim();if(!v)return;addMsg(v,true);$("chatInput").value="";reply(v);});
   document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{addMsg(b.dataset.q,true);reply(b.dataset.q);});
